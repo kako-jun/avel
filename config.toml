@@ -6,13 +6,14 @@ compile_sass = false
 generate_feeds = true
 feed_filenames = ["atom.xml"]
 minify_html = true
+# Zola 0.23+: do not run Tera on article bodies that merely show template code samples
+skip_content_templating = ["posts/multilingual.md", "posts/multilingual.ja.md", "posts/comments-on-any-theme.ja.md"]
 
 [markdown]
 lazy_async_image = true
 external_links_target_blank = true
 
 [markdown.highlighting]
-enabled = true
 theme = "Nord"
 
 [[taxonomies]]

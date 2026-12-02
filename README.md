@@ -36,6 +36,10 @@ Set in `config.toml`:
 theme = "avel"
 ```
 
+### Requirements
+
+The theme templates build with Zola 0.22.1 and with Zola 0.23.x (checked up to 0.23.6). The bundled demo site (`config.toml` and `content/`) uses `skip_content_templating`, so building the demo itself needs Zola 0.23 or later; your own site does not.
+
 ## Configuration
 
 All style options are controlled via `[extra]` in `config.toml`. Copy and uncomment what you need:

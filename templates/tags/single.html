@@ -1,7 +1,6 @@
-{% import "macros.html" as macros %}
 {% extends "base.html" %}
 {% block title %}#{{ term.name }} | {{ config.title }}{% endblock title %}
 {% block content %}
 <h1>#{{ term.name }}</h1>
-{{ macros::post_list(pages=term.pages) }}
+{% for page in term.pages %}<p class="ple"><a href="{{ page.permalink }}">{{ page.title }}</a>{% if page.date %} <small>{{ page.date | date(format=trans(key="date_format", lang=lang)) }}</small>{% endif %}</p>{% endfor %}
 {% endblock content %}

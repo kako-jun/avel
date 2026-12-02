@@ -17,7 +17,7 @@ name = "avel"
 description = "An ultra-lightweight, no-JS Zola blog theme inspired by Hiroshi Abe's famously lightweight official homepage."
 license = "MIT"
 homepage = "https://github.com/kako-jun/avel"
-min_version = "0.19.0"
+min_version = "0.22.1"
 demo = "https://avel.llll-ll.com"
 tags = ["blog", "minimal", "no-js"]
 

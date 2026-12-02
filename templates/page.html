@@ -45,25 +45,24 @@
 {% endif %}
 {% if page.taxonomies.tags %}
   {% set tax = get_taxonomy(kind="tags", lang=lang) %}
-  {% set_global rel_links = [] %}
-  {% set_global rel_pages = [] %}
+  {% set_global rel_seen = "|" %}
+  {% set_global rel_count = 0 %}
   {% for tag in page.taxonomies.tags %}
     {% for term in tax.items %}
       {% if term.name == tag %}
         {% for p in term.pages %}
-          {% if p.permalink != page.permalink and p.permalink not in rel_links %}
-            {% set_global rel_links = rel_links | concat(with=p.permalink) %}
-            {% set_global rel_pages = rel_pages | concat(with=p) %}
+          {% set rel_key = "|" ~ p.permalink ~ "|" %}
+          {% if rel_count < 5 and p.permalink != page.permalink and rel_key not in rel_seen %}
+            {% if rel_count == 0 %}<div class="related">
+    <p class="related-head">{{ trans(key="related_posts", lang=lang) }}</p>{% endif %}
+    <p class="ple"><a href="{{ p.permalink }}">{{ p.title }}</a></p>
+            {% set_global rel_seen = rel_seen ~ p.permalink ~ "|" %}
+            {% set_global rel_count = rel_count + 1 %}
           {% endif %}
         {% endfor %}
       {% endif %}
     {% endfor %}
   {% endfor %}
-  {% if rel_pages | length > 0 %}
-  <div class="related">
-    <p class="related-head">{{ trans(key="related_posts", lang=lang) }}</p>
-    {% for p in rel_pages | slice(end=5) %}<p class="ple"><a href="{{ p.permalink }}">{{ p.title }}</a></p>{% endfor %}
-  </div>
-  {% endif %}
+  {% if rel_count > 0 %}</div>{% endif %}
 {% endif %}
 {% endblock content %}
