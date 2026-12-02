@@ -10,25 +10,29 @@
 {% set favicon = config.extra.favicon | default(value="favicon.svg") %}
 <link rel="icon" type="image/svg+xml" href="{{ get_url(path=favicon) }}">
 <title>{% block title %}{{ config.title }}{% endblock title %}</title>
+{# seo_desc: front-matter description, falling back to the site description.
+   Written with if-blocks (not nested `default`) so it behaves the same on Zola 0.22 and 0.23,
+   where an unset page/section description is null rather than undefined. #}
+{% set_global seo_desc = "" %}
+{% if config.description %}{% set_global seo_desc = config.description %}{% endif %}
 {% if page and page.date %}
   {% set_global seo_title = page.title %}
-  {% set_global seo_desc = page.description | default(value=config.description | default(value="")) %}
+  {% if page.description %}{% set_global seo_desc = page.description %}{% endif %}
   {% set_global og_type = "article" %}
 {% elif section %}
-  {% set_global seo_title = section.title | default(value=config.title) %}
-  {% set_global seo_desc = section.description | default(value=config.description | default(value="")) %}
+  {% set_global seo_title = config.title %}
+  {% if section.title %}{% set_global seo_title = section.title %}{% endif %}
+  {% if section.description %}{% set_global seo_desc = section.description %}{% endif %}
   {% set_global og_type = "website" %}
 {% elif term %}
   {% set_global seo_title = "#" ~ term.name %}
-  {% set_global seo_desc = config.description | default(value="") %}
   {% set_global og_type = "website" %}
 {% elif page %}
   {% set_global seo_title = page.title %}
-  {% set_global seo_desc = page.description | default(value=config.description | default(value="")) %}
+  {% if page.description %}{% set_global seo_desc = page.description %}{% endif %}
   {% set_global og_type = "website" %}
 {% else %}
   {% set_global seo_title = config.title %}
-  {% set_global seo_desc = config.description | default(value="") %}
   {% set_global og_type = "website" %}
 {% endif %}
 {% if seo_desc %}<meta name="description" content="{{ seo_desc }}">{% endif %}
@@ -178,7 +182,7 @@ main img{max-width:100%;height:auto}
 {% if config.extra.nav %}
   {% for item in config.extra.nav %}
     {% set bi = loop.index0 % bullet_n %}
-    <li>{% if bullet_glyph %}<span class="bullet" style="color:{{ bullet_palette[bi] }}">{{ bullet_glyph }}</span>{% endif %}<a href="{{ item.url }}"{% if item.url is starting_with("http") %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ item.label }}</a></li>
+    <li>{% if bullet_glyph %}<span class="bullet" style="color:{{ bullet_palette[bi] }}">{{ bullet_glyph }}</span>{% endif %}<a href="{{ item.url }}"{% if item.url | truncate(length=4, end="") == "http" %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ item.label }}</a></li>
   {% endfor %}
 {% else %}
   {% set b0 = 0 % bullet_n %}
