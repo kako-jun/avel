@@ -96,6 +96,10 @@ All defaults recreate the Abe Hiroshi look. Uncomment any line to override it.
 # nostalgic_bbs_label = "Comments"
 # nostalgic_bbs_hint = "Click to comment"
 
+# --- Sharing ---
+# share = false                   # share links (X / Hatena / LINE / Threads / Bluesky) under each post
+# share_x_hashtags = ["Zola"]     # optional hashtags for the X share link only, without "#"; omit for none
+
 # --- Footer ---
 # footer = "© Your Name"
 
