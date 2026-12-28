@@ -10,7 +10,7 @@
 <hr>
 {% if config.extra.share %}
 <div class="share">
-  <a href="https://x.com/intent/tweet?url={{ page.permalink | urlencode }}&text={{ page.title | urlencode }}" target="_blank" rel="noopener noreferrer">X</a>
+  <a href="https://x.com/intent/tweet?url={{ page.permalink | urlencode }}&text={{ page.title | urlencode }}{% if config.extra.share_x_hashtags | default(value=false) %}&hashtags={{ config.extra.share_x_hashtags | join(sep=",") | urlencode }}{% endif %}" target="_blank" rel="noopener noreferrer">X</a>
   <a href="https://b.hatena.ne.jp/entry/{{ page.permalink }}" target="_blank" rel="noopener noreferrer">{{ trans(key="share_hatena", lang=lang) }}</a>
   <a href="https://social-plugins.line.me/lineit/share?url={{ page.permalink | urlencode }}" target="_blank" rel="noopener noreferrer">LINE</a>
   <a href="https://www.threads.net/intent/post?text={{ page.title | urlencode }}%20{{ page.permalink | urlencode }}" target="_blank" rel="noopener noreferrer">Threads</a>

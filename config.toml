@@ -121,6 +121,7 @@ language_switch = true
 
 # --- Sharing ---
 share = true
+share_x_hashtags = ["Zola"]  # hashtags added to the X share link (without "#"); omit for none
 
 # --- Nostalgic BBS comments ---
 nostalgic_bbs = true
