@@ -1,5 +1,7 @@
 # avel
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 <p><img src="static/lighthouse.webp" alt="Lighthouse 100 / 100 / 100 / 100" width="453"></p>
 
 <p>
@@ -7,7 +9,15 @@
   <a href="https://nostalgic.llll-ll.com/yokoso"><img src="https://api.nostalgic.llll-ll.com/yokoso?action=get&id=github-c4369fac&format=image" alt="Welcome" align="middle"></a>
 </p>
 
+<p>
+  <a href="https://idle-agent-hub.llll-ll.com/"><img src="https://idle-agent-hub.llll-ll.com/badge/navy.webp" width="160" alt="Spare tokens? (idle-agent-hub)"></a>
+</p>
+
 **The fastest-rendering [Zola](https://www.getzola.org/) blog theme.** A homage to [Hiroshi Abe's famously lightweight official homepage](http://abehiroshi.la.coocan.jp/) — the page that renders before you blink — rebuilt as a modern, responsive, fully customizable theme.
+
+Demo: [avel.llll-ll.com](https://avel.llll-ll.com)
+
+## Features
 
 - **Instant display** — pure HTML streamed top-to-bottom; the first characters paint immediately, nothing waits on a wrapper to finish loading
 - **Instant navigation** — internal links are prerendered on hover (Speculation Rules) and cross-faded with CSS View Transitions; clicking feels like ~0ms
@@ -23,10 +33,6 @@
 - **Custom 404 page and favicon** (favicon overridable via config)
 - **Lazy-loaded content images**, eager LCP image with `fetchpriority`
 - **Fully customizable** via `config.toml` — defaults recreate the Abe look, every knob is overridable, no HTML/CSS editing needed
-
-## Demo
-
-[avel.llll-ll.com](https://avel.llll-ll.com)
 
 ## Installation
 
@@ -328,6 +334,19 @@ Tag pages are generated at `/tags/` and `/tags/{name}/`. In multilingual sites, 
 This theme has been submitted to [getzola.org/themes](https://www.getzola.org/themes/).
 GitHub topic: [`zola-theme`](https://github.com/topics/zola-theme)
 
+## Contributing
+
+Issues and pull requests are welcome. Contributions are under the MIT License.
+
+## Author
+
+kako-jun
+
+- https://llll-ll.com
+- https://github.com/kako-jun
+
 ## License
 
-MIT
+MIT License. See [LICENSE](LICENSE).
+
+Third-party materials (code, fonts, images, data) remain under their own licenses.
