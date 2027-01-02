@@ -1,8 +1,8 @@
 # avel
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-
 <p><img src="static/lighthouse.webp" alt="Lighthouse 100 / 100 / 100 / 100" width="453"></p>
+
+[![Release](https://img.shields.io/github/v/release/kako-jun/avel)](https://github.com/kako-jun/avel/releases/latest) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 <p>
   <a href="https://nostalgic.llll-ll.com"><img src="https://api.nostalgic.llll-ll.com/visit?action=increment&id=github-c4369fac&format=image&theme=github" alt="Visitors" align="middle"></a>
