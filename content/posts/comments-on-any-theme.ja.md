@@ -85,7 +85,7 @@ nostalgic_bbs_hint = "クリックで書き込めます"  # 画像の下のキ�
   {% set hint  = config.extra.nostalgic_bbs_hint  | default(value="Click to comment") %}
   <div class="nostalgic-bbs">
     <p>{{ label }}</p>
-    <a href="https://nostalgic.llll-ll.com/bbs?id={{ nostalgic_bbs_public_id | urlencode }}"
+    <a href="https://nostalgic.llll-ll.com/bbs?id={{ nostalgic_bbs_public_id | urlencode }}&lang={{ lang }}"
        target="_blank" rel="noopener noreferrer">
       <img src="https://api.nostalgic.llll-ll.com/bbs?action=get&id={{ nostalgic_bbs_public_id | urlencode }}&format=image&limit={{ limit }}&width={{ width }}"
            alt="{{ label }} for {{ page.title }}"
